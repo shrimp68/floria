@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101b17">
+  <script>if(location.hash.startsWith('#f='))document.documentElement.classList.add('receiving')</script>
+  <title>Floria — Мастерская букетов в 3D</title>
+  <meta name="description" content="Соберите букет из роз, лилий, пионов и полевых цветов. Раскройте каждый бутон, подберите бумагу и ленту. Сохраните букет или подарите его с тёплыми словами.">
+  <meta property="og:title" content="Floria — Мастерская букетов">
+  <meta property="og:description" content="Соберите виртуальный букет и подарите его с тёплыми словами.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://shrimp68.github.io/floria/media/card.jpg">
+  <meta property="og:image:alt" content="Букет роз, пионов и лилий с атласной лентой">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-mobile-web-app-title" content="Floria">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="apple-touch-icon" href="floria-180.png">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="preload" as="font" href="fonts/manrope-cyrillic-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="fonts/cormorant-cyrillic-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="media/first.webp">
+  <link rel="stylesheet" href="css/floria.css?v=d699d512b324">
+</head>
+<body>
+  <div class="shell" id="app">
+    <div class="garden" aria-hidden="true"><div class="tint" id="tint"></div></div>
+    <div class="wind" id="wind" aria-hidden="true"></div>
+    <header class="mast">
+      <button class="brand" data-act="home" aria-label="Floria, мастерская"><span id="brand-flower"></span>Floria</button>
+      <nav class="navigation" aria-label="Разделы">
+        <button class="active" data-act="home" aria-current="page">Мастерская</button>
+        <button data-act="ideas">Идеи</button>
+        <button data-act="saved">Мои букеты</button>
+      </nav>
+      <div class="tools" id="tools"></div>
+    </header>
+    <main class="workspace" aria-label="Мастерская букетов">
+      <aside class="library" id="library" aria-label="Каталог">
+        <button type="button" class="dragbar" data-act="stretch" aria-label="Развернуть каталог"><span></span></button>
+        <div class="catalog-tabs" id="tabs" role="group" aria-label="Материалы"></div>
+        <div class="catalog-find" id="finder"></div>
+        <div class="catalog-results" id="results" role="region" aria-label="Материалы для букета">
+          <div class="shelf" id="shelf"></div>
+        </div>
+        <div class="library-foot" id="library-foot"></div>
+      </aside>
+
+      <section id="workspace-center" class="workbench" aria-label="Букет">
+        <h1 class="bouquet-name">
+          <button data-act="rename" id="rename" aria-label="Изменить название букета" data-tip="Переименовать">
+            <span id="piece-name">Розовый шёлк</span><span id="pen"></span>
+          </button>
+        </h1>
+        <div class="canvas-box" id="stage">
+          <div class="drawing" id="drawing">
+            <img class="poster" src="media/first.webp" id="poster" alt="" fetchpriority="high" draggable="false">
+            <canvas id="bouquet" width="1000" height="1100" tabindex="0" aria-label="Букет из цветов" aria-describedby="canvas-help"></canvas>
+          </div>
+          <div class="empty-note" id="empty-note" hidden></div>
+          <p id="canvas-help" class="sr">Тяните за цветок, чтобы переместить его, или за фон, чтобы повернуть букет. Стрелки перемещают выбранный стебель, Alt и стрелки поворачивают камеру. Клавиша Delete убирает цветок.</p>
+        </div>
+        <div class="arrival" id="arrival" hidden aria-hidden="true"></div>
+        <p id="gift-note" class="gift-note" hidden></p>
+        <div class="stage-actions">
+          <div id="actionbar" class="actionbar" role="group" aria-label="Действия с букетом"></div>
+          <button id="mobile-current" class="mobile-current" data-act="inspect" aria-label="Настроить выбранный цветок"></button>
+        </div>
+      </section>
+      <aside id="studio-panel" class="studio-panel" aria-label="Параметры">
+        <div class="panel-stack">
+          <section class="inspector" id="inspector" aria-label="Настройки выбранного элемента"></section>
+          <button class="inventory" id="inventory" data-act="inventory"></button>
+        </div>
+      </aside>
+    </main>
+    <button id="leave-gift" class="icon-round" data-act="exit" aria-label="Закрыть букет" hidden></button>
+    <div class="viewbar" id="viewbar"></div>
+    <div class="popover" id="popover" hidden></div>
+    <div class="toast" id="toast" aria-live="polite" role="status"></div>
+    <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+    <noscript>Чтобы собрать букет, включите JavaScript в браузере.</noscript>
+  </div>
+  <dialog id="dialog" aria-labelledby="modal-heading"></dialog>
+  <script defer src="js/floria.js?v=ff79b05cd0c1"></script>
+</body>
+</html>

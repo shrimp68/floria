@@ -1,0 +1,26 @@
+{
+  "name": "Floria — Мастерская букетов в 3D",
+  "short_name": "Floria",
+  "description": "Собирайте букеты из объёмных цветов, выбирайте обёртку и дарите открытки.",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#101b17",
+  "background_color": "#101b17",
+  "icons": [
+    {
+      "src": "floria-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "floria-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
