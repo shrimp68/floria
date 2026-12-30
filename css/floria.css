@@ -886,3 +886,22 @@ dialog.save-box.scanning{width:min(535px,calc(100vw - 24px))}
  .drag-proxy.touch{animation:careful-lift .19s var(--decel)}
  @keyframes careful-lift{from{opacity:.52;scale:.76}to{opacity:.97;scale:1}}
 }
+
+/* Extend the projection behind the title and controls instead of cutting
+   through the edge of a flower when the camera is close. */
+#stage.placing .empty-note{visibility:hidden}
+.workbench{overflow:clip}
+.viewing #stage.magnified{overflow:visible;mask-image:none}
+.drawing.detail :is(#bouquet,.backup){
+  inset:50% auto auto 50%!important;
+  width:var(--outer-width)!important;height:var(--outer-height)!important;
+  max-width:none;transform:translate(-50%,-50%);
+  --edge-y:linear-gradient(to bottom,transparent,#0003 calc(var(--feather-y)*.34),#000d calc(var(--feather-y)*.78),black var(--feather-y),black calc(100% - var(--feather-y)),#000d calc(100% - var(--feather-y)*.78),#0003 calc(100% - var(--feather-y)*.34),transparent);
+  --edge-x:linear-gradient(to right,transparent,black var(--feather-x),black calc(100% - var(--feather-x)),transparent);
+  -webkit-mask-image:var(--edge-x),var(--edge-y);
+  -webkit-mask-composite:source-in;
+  mask-image:var(--edge-x),var(--edge-y);
+  mask-composite:intersect;
+}
+.drawing.detail:focus-within:has(:focus-visible){outline:1px dashed #fbc0ce8c;border-radius:20px}
+.drawing.detail #bouquet:focus-visible{outline:none}
