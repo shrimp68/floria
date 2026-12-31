@@ -269,6 +269,21 @@ html.still *,html.still *::before,html.still *::after{animation-duration:.01ms!i
 .option .palette-art{display:block;width:100%;aspect-ratio:1/1;max-height:100%;background-repeat:no-repeat;filter:drop-shadow(0 6px 6px #050c0957);transition:transform .5s var(--ease),opacity .24s}
 .option.blooming .pic .palette-art{opacity:0}
 @media (hover:hover){.option:hover .palette-art{transform:scale(1.073) translateY(-2px)}}
+.track>.growth{flex:0 0 36px;width:36px;height:36px;margin:0 -8px;position:relative;isolation:isolate;border-radius:50%;color:var(--mist)}
+.track>.growth::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--petal);opacity:.061;z-index:-1;transition:opacity .2s,transform .28s}
+.growth svg{transition:transform .32s cubic-bezier(.27,.75,.32,1)}
+.track>.growth.unfolding{color:var(--petal)}
+.track>.growth.unfolding::before{opacity:.157;transform:scale(1.088)}
+@media(hover:hover){
+  .track>.growth:hover{color:var(--petal)}
+  .track>.growth:hover::before{opacity:.146}
+  .track>.growth:hover svg{transform:scale(1.116)}
+}
+.track>.growth:active svg{transform:scale(.85)}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.still) .growth.waiting:not(.unfolding)::before{animation:invite-bloom 1.42s .74s 2 ease-in-out}
+}
+@keyframes invite-bloom{0%,100%{opacity:.061;transform:scale(1)}45%{opacity:.244;transform:scale(1.19)}}
 
 dialog{
   --offset:31px;
@@ -804,14 +819,14 @@ dialog.save-box.scanning{width:min(535px,calc(100vw - 24px))}
 .space-adjust .track{min-width:0}
 @media(min-width:961px) and (orientation:landscape),(min-width:1080px){
   .space-adjust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,1.95vh,25px) clamp(18px,1.5vw,25px)}
-  .space-adjust .bloom,.space-adjust .color-row,.space-adjust .depth{grid-column:1/-1}
-  .space-adjust :is(.size,.pitch,.face,.angle){font-size:13px;letter-spacing:-.022em}
-  .space-adjust :is(.size,.pitch,.face,.angle) output{font-size:12px}
+  .space-adjust .bloom,.space-adjust .color-row{grid-column:1/-1}
+  .space-adjust :is(.size,.height,.depth,.pitch,.face,.angle){font-size:13px;letter-spacing:-.022em}
+  .space-adjust :is(.size,.height,.depth,.pitch,.face,.angle) output{font-size:12px}
   .space-adjust .depth .track{position:relative}
 }
 @media(min-width:961px) and (max-width:1230px) and (orientation:landscape){
   .space-adjust{column-gap:14px}
-  .space-adjust :is(.size,.pitch,.face,.angle),.space-adjust :is(.size,.pitch,.face,.angle) output{font-size:12px}
+  .space-adjust :is(.size,.height,.depth,.pitch,.face,.angle),.space-adjust :is(.size,.height,.depth,.pitch,.face,.angle) output{font-size:12px}
 }
 @media(min-width:961px) and (max-height:765px){
   .space-adjust{row-gap:12px}
@@ -820,8 +835,7 @@ dialog.save-box.scanning{width:min(535px,calc(100vw - 24px))}
   .space-switch{display:flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:0 10px;font-size:12px;font-weight:580;border-radius:19px;border:1px solid var(--line);color:var(--flower)}
   .space-switch[aria-pressed=true]{background:#eeb7bd23}
   .space-switch b{display:none}
-  .parameter.depth{grid-column:1/-1}
-  .spatial .space-adjust :is(.bloom,.angle,.size),.shell:not(.spatial) .space-adjust :is(.pitch,.depth,.face){display:none}
+  .spatial .space-adjust :is(.bloom,.height,.size),.shell:not(.spatial) .space-adjust :is(.angle,.pitch,.depth,.face){display:none}
   .actionbar .orbit span{display:none}
   .actionbar .icon-btn.orbit{width:clamp(34px,9.3vw,44px);padding:0}
   .actionbar .icon-btn.orbit .icon{width:21px;height:21px}
