@@ -1208,6 +1208,28 @@ dialog.save-box.scanning{width:min(535px,calc(100vw - 24px))}
   #stage .empty-note p{display:none}
 }
 
+/* Brief hand position cue above the rotating stage. */
+.grip-depth{
+  position:absolute;bottom:2.5%;left:50%;z-index:6;transform:translate(-50%,5px);
+  display:grid;place-items:center;min-height:36px;width:max-content;max-width:calc(100% - 14px);
+  padding:7px 14px;border:1px solid var(--line-lit);border-radius:24px;
+  pointer-events:none;visibility:hidden;opacity:0;background:#102019e3;backdrop-filter:blur(14px);
+  font-size:12px;line-height:1.35;color:var(--ink);font-weight:550;text-align:center;
+  transition:transform .23s var(--ease),opacity .18s,visibility 0s .23s
+}
+.grip-depth.above{top:6%;bottom:auto}
+.grip-depth.visible{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+.grip-depth>div,.grip-depth.measuring>span{display:none}
+.grip-depth.measuring>div{display:flex;align-items:center;gap:12px}
+.grip-depth i{
+  position:relative;display:block;width:clamp(54px,19vw,108px);height:3px;border-radius:4px;
+  background:linear-gradient(to right,#a7c7b5,var(--flower) var(--reach),#f5fff738 var(--reach))
+}
+.grip-depth i::after{
+  content:"";position:absolute;top:50%;left:var(--reach);width:10px;height:10px;
+  border-radius:50%;background:var(--flower);box-shadow:0 0 0 2px #162b24;transform:translate(-50%,-50%)
+}
+
 /* Shelf controls and the single-stem viewer */
 .catalog-flower{min-width:0;display:grid;position:relative}
 .catalog-flower>.option{width:100%;height:100%}
