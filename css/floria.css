@@ -179,7 +179,7 @@ img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 #pen{display:block;flex:none;color:#dae0d3bd;transform:translateY(2px);transition:color .2s}
 .canvas-box,.drawing{position:relative;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
 .canvas-box{width:100%;height:100%;min-height:0;align-self:stretch}
-.drawing{position:absolute;width:100%;height:100%;max-width:1120px;isolation:isolate;transform-origin:center 65%}
+.drawing{position:absolute;width:100%;height:100%;max-width:none;isolation:isolate;transform-origin:center 65%}
 #bouquet,.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;outline-offset:0}
 #bouquet{touch-action:none;cursor:default}
 #bouquet:focus-visible{outline:1px dashed #fbc0ce8c;border-radius:35px}
@@ -259,9 +259,9 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 7px #f4c2cd22;tr
   .swatch,.custom-color{width:30px;height:30px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  *,*::before,*::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 }
-html.still *,html.still *::before,html.still *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+html.still *,html.still *::before,html.still *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
 .stem-pick canvas{width:48px;height:48px;flex-shrink:0}
 .viewing .canvas-box.magnified{mask-image:linear-gradient(transparent,black min(4.5vh,48px),black calc(100% - min(4.5vh,48px)),transparent)}
 @media(max-width:720px){.stem-pick canvas{width:39px;height:39px}}
@@ -455,7 +455,7 @@ dialog.save-box{width:min(826px,calc(100vw - 54px))}
 .gifting #piece-name.long{font-size:.77em}
 .gift-note{font:italic 500 clamp(23px,2.1vw,43px)/1.16 var(--serif);max-width:885px;white-space:pre-line;text-align:center;text-wrap:pretty;padding:0 24px;overflow:auto;overflow-wrap:anywhere;color:#fff3e8;max-height:22dvh}
 .gift-note.long{font-size:clamp(20px,1.77vw,31px)}
-.gifting .garden::after,.viewing .garden::after{background:radial-gradient(ellipse at center,#1b241500 17%,#0a1a1173 83%)}
+.gifting .garden::after,.viewing .garden::after{background:linear-gradient(90deg,#0a1a1163,transparent 37%,transparent 63%,#0a1a1163)}
 .gifting .tint{opacity:.16}
 @media(max-width:565px) and (orientation:portrait){
   .viewing .workbench{padding-bottom:calc(74px + var(--safe-b))}
@@ -920,6 +920,8 @@ dialog.save-box.scanning{width:min(535px,calc(100vw - 24px))}
   inset:50% auto auto 50%!important;
   width:var(--outer-width)!important;height:var(--outer-height)!important;
   max-width:none;transform:translate(-50%,-50%);
+}
+.drawing.detail :is(#bouquet:not([data-renderer="webgl2"]),.backup){
   --edge-y:linear-gradient(to bottom,transparent,#0003 calc(var(--feather-y)*.34),#000d calc(var(--feather-y)*.78),black var(--feather-y),black calc(100% - var(--feather-y)),#000d calc(100% - var(--feather-y)*.78),#0003 calc(100% - var(--feather-y)*.34),transparent);
   --edge-x:linear-gradient(to right,transparent,black var(--feather-x),black calc(100% - var(--feather-x)),transparent);
   -webkit-mask-image:var(--edge-x),var(--edge-y);
@@ -1129,7 +1131,6 @@ dialog.save-box.scanning{width:min(535px,calc(100vw - 24px))}
   #auto-focus{padding:8px}
   .ratios button{gap:3px}
 }
-
 
 /* Shelf controls and the single-stem viewer */
 .catalog-flower{min-width:0;display:grid;position:relative}
