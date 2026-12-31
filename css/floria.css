@@ -1460,3 +1460,163 @@ dialog.botanical-box{
 @media(max-height:530px) and (orientation:landscape){
   .specimen-share{top:5px;left:8px;right:8px}
 }
+
+/* The small group list stays beside the quantity controls even when
+   the specimen description scrolls. A colour dot distinguishes two
+   cuts of the same species. */
+#study-basket{
+  display:flex;flex:none;gap:8px;align-items:center;margin-top:auto;overflow:auto;
+  padding:6px var(--edge) 10px;overscroll-behavior:contain;
+  scrollbar-color:#91aa9952 transparent;scrollbar-width:thin
+}
+#study-basket[hidden],.botanical-accept [hidden]{display:none}
+.picked-stems{
+  display:flex;align-items:center;flex:none;height:40px;color:var(--ink);
+  border:1px solid var(--line-lit);border-radius:24px;
+  background:color-mix(in srgb,var(--picked) 8%,#11211a)
+}
+.picked-stems button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:22px}
+.picked-stems button:first-child{padding:0 6px 0 12px;font-size:13px;font-weight:560}
+.picked-stems button:last-child{width:37px;color:#c4cfc5}
+.picked-stems i{width:14px;height:14px;background:var(--picked);border:1px solid #fff3;border-radius:50%}
+.picked-stems span{max-width:min(25vw,121px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.picked-stems b{font:inherit;color:#cddacf}
+.botanical-accept{gap:10px;container:pick / inline-size}
+.botanical-accept .hold-stems{
+  font-size:14px;font-weight:590;min-height:48px;color:var(--ink);border-radius:30px;
+  padding:0 15px;border:1px solid var(--line-lit);background:#263c31
+}
+.botanical-accept .primary{padding:0 8px;min-width:0}
+@media(hover:hover){
+  .botanical-accept .hold-stems:enabled:hover,.picked-stems button:hover{background:#324d3d;color:var(--flower)}
+}
+@media(max-height:725px),(max-width:871px){
+  .botanical-accept .hold-stems{min-height:45px}
+}
+@media(max-height:760px),(max-width:741px){
+  .has-picked #study-note{display:none}
+  .has-picked #study-settings{margin-top:5px}
+  #study-basket{padding-block:3px 7px;scrollbar-width:none}
+  #study-basket::-webkit-scrollbar{display:none}
+}
+@container pick (max-width:370px){
+  .botanical-accept .hold-stems{padding-inline:10px;font-size:13px}
+  .botanical-accept .primary{font-size:14px}
+  .botanical-accept .stem-number button{width:35px}
+  #study-count{width:29px}
+}
+@container pick (max-width:308px){
+  .botanical-accept .hold-stems{padding-inline:7px;font-size:12px}
+  .botanical-accept .primary{padding-inline:3px;font-size:13px}
+  .botanical-accept .stem-number button{width:31px}
+  #study-count{width:26px}
+}
+@container pick (max-width:270px){
+  .botanical-accept .hold-stems{padding-inline:5px}
+  .botanical-accept .stem-number button{width:27px}
+}
+#study-settings .swatches{padding-inline:4px}
+
+/* Browse all flowers without leaving the specimen or changing its settings. */
+.study-nav{display:flex;flex:none;min-width:0;align-items:center;border-top:1px solid var(--line);padding-left:14px;gap:10px}
+.study-lookup{
+  flex:0 0 auto;width:46px;height:46px;border-radius:50%;color:var(--ink);border:1px solid var(--line-lit);
+  background:#d7eddf0a
+}
+.study-nav .botanical-strip{flex:1;width:auto;border-top:none;padding-left:1px}
+.botanical-box .modal-body{position:relative}
+#study-find{
+  --in:clamp(16px,3vw,30px);--head:14px;
+  position:absolute;z-index:2;inset:0;display:grid;grid-template-rows:auto auto 1fr;min-width:0;overflow:hidden;
+  background:linear-gradient(130deg,#172e25,#12241e 54%,#10201b);padding-top:var(--head);
+  animation:studyShow .22s var(--ease)
+}
+@keyframes studyShow{from{opacity:0}to{opacity:1}}
+.study-finder{
+  margin-inline:var(--in) 71px;display:flex;align-items:center;gap:5px;height:43px;background:#ffffff08;
+  border:1px solid var(--line-lit);padding:0 1px 0 15px;border-radius:24px;color:var(--mist)
+}
+.study-finder:focus-within{border-color:#e6c1ca9c}
+.study-finder label{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:11px}
+.study-finder svg{flex:none}
+.study-finder input{width:100%;min-width:0;height:100%;user-select:text;appearance:none;outline:none;font-size:16px;color:var(--ink)}
+.study-finder input::placeholder{font-size:15px;opacity:1;color:var(--soft)}
+.study-finder button{width:40px;height:40px;border-radius:50%;flex:none}
+.study-kinds{
+  display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--line);padding:12px var(--in) 13px
+}
+.study-kinds button{flex:none;padding:7px 15px;min-height:38px;gap:7px;border-radius:21px;font-size:14px;color:var(--mist)}
+.study-kinds button[aria-pressed=true]{background:#e8caca16}
+.study-kinds output{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;color:var(--soft)}
+.study-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));align-content:start;min-height:0;
+  overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#dbe5d129 transparent;
+  gap:10px 6px;padding:14px calc(var(--in) - 7px) calc(24px + var(--safe-b));scroll-padding:14px
+}
+.study-result{
+  position:relative;display:grid;grid-template-rows:auto 1fr;align-content:start;justify-items:center;justify-content:stretch;
+  gap:6px;border-radius:19px;border:1px solid transparent;padding:8px 4px 11px;min-width:0;text-align:center
+}
+.study-mini{width:min(100%,108px);display:grid;place-items:center;aspect-ratio:1/1}
+.study-mini img,.study-mini .palette-art{
+  display:block;width:100%;aspect-ratio:1;object-fit:contain;background-repeat:no-repeat;
+  filter:drop-shadow(0 6px 6px #050c0957);transition:transform .39s var(--ease)
+}
+.study-caption{font-size:13px;font-weight:510;line-height:1.26;align-self:start;overflow-wrap:anywhere;hyphens:auto}
+.study-result[aria-current=true]{border-color:#f0c1cb73;background:#fbe2d50a}
+.study-quantity{position:absolute;top:3px;right:4px;padding:2px 6px;font-size:12px;border-radius:14px;background:#1a2e25e8;color:var(--petal);border:1px solid var(--line-lit)}
+.study-blank{grid-column:1/-1;text-align:center;padding:clamp(12px,10dvh,80px) 5px}
+.study-blank h3{margin:0;font:500 clamp(26px,4.5vw,36px)/1.1 var(--serif)}
+.study-blank p{font-size:14px;line-height:1.4;margin:11px 0 21px;color:var(--mist)}
+@media(hover:hover){
+  .study-lookup:hover,.study-result:hover,.study-kinds button:hover,.study-finder button:hover{background:#fcecdf0c}
+  .study-result:hover .study-mini>*{transform:translateY(-2px) scale(1.075)}
+}
+@media(max-height:725px),(max-width:871px){
+  .study-nav{padding-left:10px;gap:7px}
+  .study-lookup{width:42px;height:42px}
+  .study-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+}
+@media(max-width:741px) and (min-height:531px), (max-width:820px) and (orientation:portrait){
+  #study-find{--head:11px}
+  .study-finder{margin-right:62px}
+  .study-kinds button{padding-inline:11px}
+}
+@media(max-width:520px){
+  .study-kinds{padding-inline:9px;justify-content:space-evenly;gap:0}
+  .study-kinds button{padding-inline:10px;font-size:13px}
+  .study-kinds output{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+  .study-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 3px;padding-inline:8px}
+  .study-result{border-radius:16px}
+}
+@media(max-width:435px) and (min-height:531px){
+  #study-find{--head:calc(10px + var(--safe-t));--in:12px}
+}
+@media(max-width:367px){
+  .study-kinds button{padding-inline:7px}
+  .study-kinds svg{display:none}
+  .study-finder{padding-left:10px}
+  .study-finder label{gap:7px}
+  .study-finder input::placeholder{font-size:13px}
+  .study-caption{font-size:12px}
+}
+@media(max-height:530px) and (orientation:landscape){
+  .study-nav{padding-left:6px;gap:3px}
+  .study-lookup{width:40px;height:40px}
+  #study-find{--head:5px;--in:13px}
+  .study-finder{margin-right:57px;height:40px}
+  .study-kinds{padding-block:3px}
+  .study-grid{grid-template-columns:repeat(auto-fill,minmax(93px,1fr));gap:2px;padding-block:6px 12px}
+  .study-mini{width:min(100%,79px)}
+  .study-blank{padding-top:7px}
+}
+
+#study-find.low{grid-template-rows:auto minmax(0,1fr)}
+#study-find.low .study-kinds{display:none}
+#study-find.low .study-grid{gap:4px;padding-block:4px 10px}
+#study-find.low .study-result{display:flex;align-items:center;justify-content:flex-start;padding:4px;gap:7px;min-height:53px}
+#study-find.low .study-caption{font-size:12px;align-self:center;text-align:left}
+#study-find.low .study-grid{grid-template-columns:repeat(auto-fill,minmax(141px,1fr))}
+#study-find.low .study-mini{width:41px;flex:none}
+#study-find.low .study-quantity{display:none}
+#study-find.low .study-blank{padding-top:4px}
