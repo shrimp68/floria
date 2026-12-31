@@ -236,7 +236,7 @@ input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 7px #f4c2cd22;tr
 .empty-note{pointer-events:none;position:absolute;display:grid;justify-items:center;text-align:center;gap:9px;width:min(90%,375px);text-shadow:0 2px 7px #06120d75}
 .empty-note .logo-mark{font-size:65px;margin-bottom:8px;opacity:.92}
 .empty-note p{font-size:15px;color:#dfe4dc}
-.drag-proxy{position:fixed;left:0;top:0;pointer-events:none;opacity:.91;z-index:22;filter:drop-shadow(0 8px 13px rgba(8,12,8,.35));width:119px;height:119px;object-fit:contain}
+.drag-proxy{position:fixed;left:0;top:0;pointer-events:none;opacity:1;z-index:22;filter:drop-shadow(0 10px 12px rgba(3,10,5,.54));max-width:none;transform-origin:50% 25%;will-change:transform}
 .tooltip,.toast{position:fixed;z-index:80;border-radius:11px;background:#283c31f7;border:1px solid #d6e5d41f;color:var(--ink);box-shadow:0 10px 24px #0209063d;pointer-events:none;max-width:min(360px,calc(100vw - 32px));font-size:13px;font-weight:540;text-align:center}
 .tooltip{left:0;top:0;padding:7px 11px;animation:tip .16s ease both}
 @keyframes tip{from{opacity:0}to{opacity:1}}
@@ -904,16 +904,26 @@ dialog.save-box.scanning{width:min(535px,calc(100vw - 24px))}
   .popover .shape{gap:3px;padding:3px 0}
 }
 .option,.option .pic{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.library>:is(.catalog-find,.catalog-tabs,.catalog-results,.library-foot,.dragbar){transition:opacity .28s var(--decel)}
+.moving .library>:is(.catalog-find,.catalog-tabs,.catalog-results,.library-foot,.dragbar){opacity:.245;transition-duration:.19s}
+.workbench.casting{overflow:visible}
+.workbench.casting .drawing{z-index:5;pointer-events:none}
+.workbench.casting .drawing :is(#bouquet,.backup){
+  inset:var(--pass-y) auto auto var(--pass-x)!important;
+  width:var(--pass-w)!important;height:var(--pass-h)!important;
+  max-width:none;transform:none;mask-image:none;pointer-events:none;
+}
 .option.held{background:#f8d5d31c;border-color:#ffc8d175}
-.drag-proxy.touch{width:93px;height:93px;filter:drop-shadow(0 11px 15px #041308ad);opacity:.97}
+.drag-proxy.touch{filter:drop-shadow(0 11px 15px #041308ad);opacity:.97}
 @media (prefers-reduced-motion:no-preference){
- .drag-proxy.touch{animation:careful-lift .19s var(--decel)}
+ .drag-proxy.appear{animation:careful-lift .18s var(--decel)}
  @keyframes careful-lift{from{opacity:.52;scale:.76}to{opacity:.97;scale:1}}
 }
 
 /* Extend the projection behind the title and controls instead of cutting
    through the edge of a flower when the camera is close. */
-#stage.placing .empty-note{visibility:hidden}
+#stage.placing .empty-note,#stage.extracting .empty-note{visibility:hidden}
+#stage:not(.extracting,.placing) .empty-note:not([hidden]){animation:tip .25s var(--decel)}
 .workbench{overflow:clip}
 .viewing #stage.magnified{overflow:visible;mask-image:none}
 .drawing.detail :is(#bouquet,.backup){
