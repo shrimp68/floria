@@ -568,6 +568,25 @@ dialog.save-box.scanning{width:min(535px,calc(100vw - 24px))}
 }
 @media(max-width:341px){.save-project .icon{display:none}}
 
+.tools .saved-shortcut{display:none;position:relative}
+.saved-shortcut span{position:absolute;top:0;right:0;display:grid;place-items:center;min-width:16px;height:16px;padding:0 3px;border-radius:20px;background:var(--flower);box-shadow:0 0 0 2px var(--panel);color:var(--on-flower);font-size:10px;font-weight:750;line-height:1;letter-spacing:-.03em}
+.location-link{color:var(--flower);font-weight:650;border-bottom:1px solid rgba(243,190,201,.52);padding:3px 0}
+.file-library .library-files{display:flex;flex-wrap:wrap;gap:8px}
+.file-library .library-files .secondary{min-width:0;padding:0 16px}
+.idea-art img.saved-flower{object-fit:contain;padding:14%}
+@media(max-width:960px),(max-width:1079px) and (orientation:portrait){
+  .tools .saved-shortcut:not([hidden]){display:inline-flex}
+}
+@media(max-width:610px){
+  .file-library{gap:12px}
+  .file-library .library-files{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(129px,1fr))}
+  .file-library .library-files .secondary{gap:6px;padding:0 6px;font-size:13px}
+}
+@media(max-width:367px){
+  .tools .saved-shortcut span{right:1px;top:2px;min-width:14px;height:14px;font-size:9px}
+  .file-library .library-files .secondary .icon{display:none}
+}
+
 @media(max-width:1230px) and (min-width:961px){
   :root{--left:clamp(273px,25.9vw,317px);--right:clamp(242px,24.78vw,298px);--gutter:17px;--pad:15px;--inset:16px;--gap:19px;--radius:19px;--thumb:min(6.99vw,10.4vh)}
   .catalog-tabs{padding:0 6px}
